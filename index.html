@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Dúvidas Frequentes</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background-color: #e5ddd5;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    margin-top: 20px;
+    gap: 20px;
+}
+.container {
+    background: #ffffff;
+    border: 1px solid #ccc;
+    width: 500px;
+    height: 500px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px #ccc;
+    display: flex;
+    flex-direction: column;
+}
+#chat {
+    flex: 1;
+    padding: 10px;
+    overflow-y: auto;
+    border-top: 1px solid #ccc;
+    display: flex;
+    flex-direction: column;
+}
+.msg {
+    max-width: 70%;
+    padding: 8px;
+    margin: 5px;
+    border-radius: 8px;
+    clear: both;
+    word-wrap: break-word;
+}
+.user {
+    background-color: #dcf8c6;
+    align-self: flex-end;
+}
+.bot {
+    background-color: #f1f0f0;
+    align-self: flex-start;
+}
+/* Botões do lado de fora */
+#buttons {
+    width: 250px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    overflow-y: auto;
+    max-height: 500px;
+}
+.button {
+    background-color: #075e54;
+    color: white;
+    padding: 10px;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+    text-align: left;
+    font-size: 14px;
+    transition: background-color 0.3s ease;
+}
+.button:hover {
+    background-color: #0b8071;
+}
+h2 {
+    text-align: center;
+    margin: 10px;
+    color: #075e54;
+}
+</style>
+</head>
+<body>
+
+<div id="buttons">
+    <button class="button" onclick="addMessage('Qual é o seu nome?', 'Meu nome é ChatBot de Exemplo.')">Qual é o seu nome?</button>
+    <button class="button" onclick="addMessage('O que você faz?', 'Eu respondo perguntas pré-definidas.')">O que você faz?</button>
+    <button class="button" onclick="addMessage('Qual sua linguagem favorita?', 'Python, claro!')">Qual sua linguagem favorita?</button>
+    <button class="button" onclick="addMessage('Você gosta de café?', 'Sim, café é essencial para programar.')">Você gosta de café?</button>
+    <button class="button" onclick="addMessage('Qual é a capital da França?', 'Paris.')">Qual é a capital da França?</button>
+    <button class="button" onclick="addMessage('Quantos dias tem um ano?', 'Normalmente 365, ou 366 em anos bissextos.')">Quantos dias tem um ano?</button>
+    <button class="button" onclick="addMessage('Qual é o maior planeta do sistema solar?', 'Júpiter.')">Qual é o maior planeta do sistema solar?</button>
+</div>
+
+<div class="container">
+    <h2>💬 Dúvidas Frequentes</h2>
+    <div id="chat"></div>
+</div>
+
+<script>
+function addMessage(pergunta, resposta) {
+    let chat = document.getElementById("chat");
+    chat.innerHTML += "<div class='msg user'>" + pergunta + "</div>";
+    setTimeout(function() {
+        chat.innerHTML += "<div class='msg bot'>" + resposta + "</div>";
+        chat.scrollTop = chat.scrollHeight;
+    }, 400);
+    chat.scrollTop = chat.scrollHeight;
+}
+</script>
+
+</body>
+</html>
